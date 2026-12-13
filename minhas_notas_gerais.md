@@ -237,10 +237,12 @@ Instalar baixar a versão e instalar a mais recente
 ## Aula 55 - Como funciona o decorator "@Input"
 
 - [Pasta app da aula](./sessao_04_fda_binding_diretivas_temp_decorators/07_Como_Funciona_o_Decorator_Input/src/app/)
+- [Doc Angular Input](https://angular.dev/api/core/Input)
 
 ## Aula 55 - Como funciona o decorator "@Output"
 
 - [Pasta app da aula](./sessao_04_fda_binding_diretivas_temp_decorators/08_Como_Funciona_o_Decorator_Output/src/app/)
+- [Doc Angular Output](https://angular.dev/api/core/Output)
 
 ## Aula 66 - Diretiva Estrutural "NgIf"
 
@@ -251,3 +253,31 @@ Instalar baixar a versão e instalar a mais recente
     ```
 
 - Quando o ngIf retorna um valor "false" o angular remove completamente o elemento, diferente das propriedades do css "display: none" ou "visibility: hidden"
+
+## Aula 67 - Diretiva Estrutural "NgFor"
+
+- Como usar:
+
+    ```html
+    <mat-form-field>
+    <mat-label>Status</mat-label>
+    <mat-select [(ngModel)]="filterOptions.status">
+        <mat-option *ngFor="let status of statusList" [value]="status.value">{{status.description}}</mat-option>
+    </mat-select>
+    </mat-form-field>
+    ```
+
+    - Valo do statusList no typescript:
+
+        ```ts
+        statusList = [
+            {
+            description: 'Ativo',
+            value: true,
+            },
+            {
+            description: 'Inativo',
+            value: false,
+            },
+        ];
+        ```
